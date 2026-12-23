@@ -69,7 +69,7 @@ public static class GeneDefResolver
         // not found :(
         missingGenes.Add(defName);
 
-        if (MustResolve(geneReference))
+        if (RequirementsMet(geneReference))
         {
             throw new Exception($"Unable to resolve GeneDef named \"{defName}\"");
         }
@@ -78,12 +78,12 @@ public static class GeneDefResolver
     }
 
     /// <summary>
-    /// Whether an exception should be thrown for the given failed <see cref="GeneDef"/> reference node.
+    /// Whether the optional mod requirements on a xenotype or gene reference are satisfied.
     /// </summary>
     /// <remarks>
     /// This is based on the values of the <see cref="MayRequireAttribute"/> and <see cref="MayRequireAnyOfAttribute"/>.
     /// </remarks>
-    private static bool MustResolve(XmlNode node)
+    internal static bool RequirementsMet(XmlNode node)
     {
         if (node is not XmlElement element)
         {

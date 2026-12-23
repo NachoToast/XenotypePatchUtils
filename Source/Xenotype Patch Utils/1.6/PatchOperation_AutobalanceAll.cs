@@ -16,6 +16,11 @@ public class PatchOperation_AutobalanceAll : PatchOperationPathed
         {
             try
             {
+                if (!GeneDefResolver.RequirementsMet(xenotypeDef))
+                {
+                    continue;
+                }
+
                 XenotypeWorker worker = new(xenotypeDef);
 
                 worker.DoAlwaysActions();
